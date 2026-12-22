@@ -25,3 +25,6 @@ jobs:
         run: |
           as --version
           ld --version
+
+      - name: list current folder
+        run: ls
