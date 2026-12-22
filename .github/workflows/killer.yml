@@ -1,6 +1,9 @@
 # This is a basic workflow to help you get started with Actions
 
 name: test-1
+env:
+  ASSEMBLER_NAME: "as"
+  PACKAGE_NAME: "version_${{ github.sha }}"
 
 # Controls when the workflow will run
 on: 
@@ -10,10 +13,15 @@ on:
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  echo-msgs:
+  my-job-1:
     runs-on: ubuntu-24.04
     steps:
-      - name: Print-some-text
-        run: echo hello world
-      - name: check gas in container
-        run: as --version
+      - name: Print variables
+        run: |
+          echo ${{ env.ASSEMBLER_NAME }}
+          echo ${{ env.PACKAGE_NAME }}
+          
+      - name: are instruments installed
+        run: |
+          as --version
+          ld --version
