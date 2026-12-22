@@ -28,7 +28,15 @@ jobs:
 
       - name: git clone my repo
         uses: actions/checkout@v1
-        
+
+      - name: assemble my program
+        run: |
+          as -o hello_world.o hello_world.s
+          ld -o bin.elf hello_world.o
+          
       - name: list current folder
         run: ls
+
+      - name: run my program
+        run: ./bin.elf
       
