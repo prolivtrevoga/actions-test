@@ -16,28 +16,16 @@ jobs:
       
     runs-on: ubuntu-24.04
     steps:
-      - name: Print variables
-        run: |
-          echo ${{ env.PACKAGE_NAME }}
+      - name: clone repo
+        uses: actions/checkout@v4
           
-      - name: are instruments installed
+      - name: edit readme.md
+        run: echo success >> README.md
+
+      - name: push changes
         run: |
-          as --version
-          ld --version
-
-      - name: git clone my repo
-        uses: actions/checkout@v1
-
-      - name: assemble my program
-        env:
-          ASSEMBLER_NAME: "as"
-        run: |
-          ${{env.ASSEMBLER_NAME}} -o hello_world.o hello_world.s
-          ld -o bin.elf hello_world.o
-          
-      - name: list current folder
-        run: ls
-
-      - name: run my program
-        run: ./bin.elf
+          git status
+          git add .
+          git commit -m "updating status"
+          git push
       
