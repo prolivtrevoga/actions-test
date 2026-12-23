@@ -24,6 +24,8 @@ jobs:
 
       - name: push changes
         run: |
+          git config --global user.name "runner1"
+          git config --global user.email "blahblah@gmail.com"
           git status
           git add .
           git commit -m "updating status"
